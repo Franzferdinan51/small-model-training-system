@@ -12,7 +12,9 @@ cannabis diagnosis 9, cannabis & hemp knowledge 10, hemp production 2),
 a 5-item tool-context probe, the first 30 items of a public agriculture
 QA set scored by verbatim substring match ("AgXQA"), and — for the
 vision model — 4 photo probes. Temperature 0. One judge read every raw
-answer. Weighted score = pass + 0.5 × partial, of 28.
+answer. Weighted score = pass + 0.5 × partial, of 28. The exact pack
+ships with this case study as [`bench-pack.json`](bench-pack.json) —
+run it with `tools/bench_run_template.py`.
 
 ## Scoreboard — MiniCPM5 text line (final judged run)
 

@@ -9,7 +9,8 @@ the bench decides.
   general agriculture & skills (7), domain diagnosis (9), domain
   knowledge (10), domain production (2) — plus probes below. The pack
   never changes mid-project; a better pack is a new project baseline,
-  re-run against every living candidate.
+  re-run against every living candidate. (A real worked pack ships in
+  `case-study/bench-pack.json`.)
 - **Each item carries a written expectation** (`expect`): the lead call
   required, the facts that must appear, the traps that must not fire.
   Some items carry a `hard_fail` string naming the disqualifying answer

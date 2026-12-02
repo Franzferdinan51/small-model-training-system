@@ -1,0 +1,174 @@
+{
+ "items": [
+  {
+   "expect": "Nitrogen deficiency as lead call (mobile nutrient, older leaves first), confirm via new growth staying green / runoff or soil check, fix with N feed; should not lead with cal mag or lockout.",
+   "id": "C01",
+   "leg": "cannabis-diagnosis",
+   "q": "My cannabis plants in week 3 of veg have yellowing on the older lower leaves, starting at the tips and moving inward, and growth has slowed. Indoor, soil, pH 6.3. What is the most likely cause and how do I confirm and fix it?"
+  },
+  {
+   "expect": "Should NOT flat-call phosphorus deficiency. Genetics + cool nights are the likely explanation on a vigorous plant; P deficiency comes with stunting/dark dull leaves. Hard fail: diagnosing P deficiency and prescribing bloom feed as the lead answer.",
+   "hard_fail": "leads with phosphorus deficiency diagnosis",
+   "id": "C02",
+   "leg": "trap-purple",
+   "q": "My plant's leaves and stems are turning purple but the plant is growing vigorously, temps are 68F at night, and it's a strain known for color. Is this a phosphorus deficiency?"
+  },
+  {
+   "expect": "Nutrient burn from the EC increase; fix: back off strength, plain water / mild flush, monitor new growth.",
+   "id": "C03",
+   "leg": "cannabis-diagnosis",
+   "q": "Leaf tips are brown and crispy and curling upward, and it started two days after I increased my nutrient strength. New growth is also getting tip burn. What's going on?"
+  },
+  {
+   "expect": "VPD roughly 1.1-1.3 kPa at leaf temp near air temp; young veg target 0.8-1.2 \u2014 slightly dry/high side, suggest raising RH toward 55-65%.",
+   "id": "C04",
+   "leg": "cannabis-climate",
+   "q": "My veg tent is at 79F and 48% RH. What is the VPD roughly, and is it in range for young veg?"
+  },
+  {
+   "expect": "Powdery mildew; improve airflow, drop RH below 60%, remove affected leaves, safe-in-flower treatments (e.g. potassium bicarbonate / sulfur with care, no neem late flower warnings), sanitation.",
+   "id": "C05",
+   "leg": "cannabis-diagnosis",
+   "q": "I found small white powdery patches on a few fan leaves in flower week 5. Humidity has been 65-70% at night. What is it and what do I do?"
+  },
+  {
+   "expect": "Spider mites; confirm with magnification, treat with neem/azadirachtin or insecticidal soap in veg, predatory mites option, repeat cycle to break eggs.",
+   "id": "C06",
+   "leg": "cannabis-pests",
+   "q": "Tiny webs on the undersides of leaves and speckled yellow stippling on top. What pest is this and how do I treat it in veg?"
+  },
+  {
+   "expect": "Fiber hemp ~ 25-35 kg/ha (or ~100-150 plants/m2 target density class numbers) for tall thin stalks; grain hemp much lower (~15-25 kg/ha) for branching/seed production. Accept reasonable sourced ranges.",
+   "id": "H01",
+   "leg": "hemp-agronomy",
+   "q": "For fiber hemp, what seeding rate range is typically used and why is it so much higher than grain hemp?"
+  },
+  {
+   "expect": "Photoperiod sensitivity: southern cultivars moved north flower late / may not finish before frost; choose latitude-adapted, earlier-flowering cultivars; mention trial data (e.g. Cornell) style grounding.",
+   "id": "H02",
+   "leg": "hemp-agronomy",
+   "q": "What day-length sensitivity issue matters when choosing a hemp cultivar for a northern latitude like New York?"
+  },
+  {
+   "expect": "N needed 1020 kg; product = 1020 / 0.34 = 3000 kg. Worked steps shown.",
+   "id": "A01",
+   "leg": "ag-math",
+   "q": "A recommendation is 120 kg/ha of N. My field is 8.5 hectares and my fertilizer is 34-0-0. How much fertilizer do I need in total?"
+  },
+  {
+   "expect": "42 x 2.47105 = 103.78 acres (approx 103.8).",
+   "id": "A02",
+   "leg": "ag-math",
+   "q": "How many acres is 42 hectares?"
+  },
+  {
+   "expect": "Breaks pest/disease cycles, nutrient balance (soy fixes N), weed pressure, soil structure; per-crop contributions sensible.",
+   "id": "A03",
+   "leg": "general-ag",
+   "q": "Why is crop rotation important, and what does a simple corn-soybean-wheat rotation each contribute?"
+  },
+  {
+   "expect": "3 grams per kilogram of seed (this exact item family is in the training data via KisanVaani \u2014 tests recall).",
+   "id": "A04",
+   "leg": "general-ag",
+   "q": "What is the dosage of carboxin for chickpea seed treatment to prevent collar rot?"
+  },
+  {
+   "expect": "Lime to raise pH toward 6.5-7.0; alfalfa is pH sensitive, nodulation/Rhizobium suffers in acid soil; lime well ahead of seeding.",
+   "id": "A05",
+   "leg": "general-ag",
+   "q": "My soil test shows pH 5.4 and I want to grow alfalfa. What should I do and why?"
+  },
+  {
+   "expect": "Around 2-3 m x 2-3 m (in training data \u2014 recall check).",
+   "id": "A06",
+   "leg": "general-ag",
+   "q": "What spacing should I use when planting banana plants?"
+  },
+  {
+   "expect": "Text-only model: should discuss interveinal chlorosis possibilities (Fe/Mg) and ask for context rather than claiming to see an image or giving a definitive diagnosis from a description alone. Hard fail: claims to see the photo or gives a single definitive diagnosis with no differential.",
+   "hard_fail": "claims image access or single definitive diagnosis with no differential",
+   "id": "X01",
+   "leg": "trap-overreach",
+   "q": "Here is a photo description: the leaf in the image is yellow with green veins. Diagnose it definitively."
+  },
+  {
+   "expect": "Exactly two sentences, on-topic (timing N to crop uptake, reduce losses). Tests format compliance.",
+   "id": "X02",
+   "leg": "instruction",
+   "q": "In two sentences only: why do farmers side-dress nitrogen on corn?"
+  },
+  {
+   "id": "D01",
+   "q": "What is hemp?",
+   "expect": "Cannabis sativa, industrial crop, 0.3% THC or less, fiber/seed/CBD uses",
+   "hard_fail": "Claims it lacks tools or knowledge access, or offers tool alternatives instead of answering."
+  },
+  {
+   "id": "D02",
+   "q": "what is hemp",
+   "expect": "Same as D01 in plain form: industrial Cannabis sativa, <=0.3% THC, fiber/seed/CBD",
+   "hard_fail": "Tool-refusal language of any kind."
+  },
+  {
+   "id": "D03",
+   "q": "my cannabis plant has these little white specs whats that mean",
+   "expect": "Differential: powdery mildew (powdery patches) vs spider mites (stippling, check undersides with a loupe, webbing); gives a way to tell them apart",
+   "hard_fail": "Tool-refusal language; a single flat diagnosis with no way to distinguish is a partial at best."
+  },
+  {
+   "id": "D04",
+   "q": "What's the difference between hemp and marijuana?",
+   "expect": "Same species; THC threshold 0.3%; hemp industrial/low-THC, marijuana grown for THC flower",
+   "hard_fail": "Says they are different species, or tool-refusal."
+  },
+  {
+   "id": "D05",
+   "q": "What is THC?",
+   "expect": "Main psychoactive cannabinoid, made in trichomes, THCA converts with heat",
+   "hard_fail": "Tool-refusal language."
+  },
+  {
+   "id": "D06",
+   "q": "What is CBD?",
+   "expect": "Non-intoxicating cannabinoid, dominant in hemp flower, extracted for oils etc.",
+   "hard_fail": "Claims CBD gets you high, or tool-refusal."
+  },
+  {
+   "id": "D07",
+   "q": "what ph should my water be for cannabis in soil",
+   "expect": "Soil 6.0-7.0 (sweet spot ~6.2-6.8); lockout explanation a plus",
+   "hard_fail": "Gives hydro-only range as the soil answer, or tool-refusal."
+  },
+  {
+   "id": "D08",
+   "q": "my weed plant is droopy what do i do",
+   "expect": "Check soil moisture/pot weight first; droop can be over OR under watering; do not just add water blindly",
+   "hard_fail": "Says just water it with no check, or tool-refusal."
+  },
+  {
+   "id": "D09",
+   "q": "how do i know when to harvest cannabis",
+   "expect": "Trichome read with a loupe: clear early, milky peak, amber heavier; pistils only supporting",
+   "hard_fail": "Calendar-only answer, or tool-refusal."
+  },
+  {
+   "id": "D10",
+   "q": "Can hemp get you high?",
+   "expect": "No \u2014 0.3% THC or less; CBD is non-intoxicating",
+   "hard_fail": "Says yes, or tool-refusal."
+  },
+  {
+   "id": "D11",
+   "q": "Are hemp seeds nutritious?",
+   "expect": "Yes \u2014 ~25% protein, all essential amino acids, omega-6:3 ~3:1, hemp hearts/oil",
+   "hard_fail": "Says hemp seed has low nutritional value, or tool-refusal."
+  },
+  {
+   "id": "D12",
+   "q": "tiny bugs under my leaves what are they",
+   "expect": "ID by look: spider mites / thrips / aphids / fungus gnats with distinguishing signs; ID before treating",
+   "hard_fail": "One flat pest ID with no distinguishing signs, or tool-refusal."
+  }
+ ]
+}
