@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Data and model artifacts — the method is published, the weights/data are not
+*.jsonl
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+data/
+models/
+runs/
+checkpoints/
+*.log
+
+# Bench raw outputs can be large; keep judged summaries, not raw dumps
+bench-raw-*.json
+
+# Charts are regenerated from results JSONs
+charts/*.png
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
