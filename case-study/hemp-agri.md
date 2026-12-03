@@ -208,17 +208,52 @@ weights) that produced the tensor-diff rule now in
 model" can be a good tune wearing a broken export (the raw merged
 weights answered correctly throughout).
 
-### Current iteration
+### Current iteration — the think-block fix and the dataset rebuild
 
-An LFM run carrying everything the ledgers have produced: the shared
-dataset + the 56 proven fix rows + 166 new authored rows aimed at the
-fix run's own shortcomings (worked-check fertilizer math, signs-first
-pest IDs at volume, differential-first specks/patches, dose facts in
-multiple frames, strict two-sentence drills, taught seeding rates in
-every unit frame, Tetens-step VPD walkthroughs, mobility direction
-stated as a rule, and a trichome/harvest block repairing thin
-coverage) + the 2,000-row general-ag replay. The bar is explicit: the
-text line's **20.5**. Its verdict joins this case study when judged.
+The iteration that followed produced the case study's most valuable
+failure so far, and it wasn't in the data at all. The fix-run model,
+loaded in a real chat surface with thinking enabled, wrote its whole
+answer **inside the reasoning block and stopped** — the response
+channel came back empty. With thinking off it answered fine.
+
+Root cause, found by reading all three models' chat templates: the
+LFM template's generation prompt **opens** a think block by default,
+and the training pairs had been hand-built (prompt up to the
+generation point, completion = the raw answer) — so every answer was
+trained *inside* the open block. The other two models escaped for
+template reasons of their own: one auto-renders a closed empty think
+block before the answer, the other pre-closes it in the generation
+prompt. Same dataset family, three outcomes, decided entirely by
+template defaults nobody had read. The fix: completions for direct
+answers now render `</think>` + answer, and a new batch of 300
+authored reasoning rows (every number computed at authoring) trains
+genuine brief traces that close and then answer. The bench itself
+gained a think-on spot check, because the standard bench runs
+thinking-off and was structurally blind to the failure.
+
+The same evening rebuilt the data supply around the lesson the
+premise correction taught — one canonical dataset, renders derived
+from it:
+
+- **Coverage audits as a routine**: question-side counts found the
+  thin spots (light/DLI at 35 rows, CO₂ at 19, water quality at
+  4) and two authored gap batches (~640 rows, numbers computed,
+  answers re-audited) filled them — including the topics a hemp
+  grower can least afford to get wrong (compliance sampling, total
+  THC) that the set had nearly ignored.
+- **Mining the predecessor project**: 760 rows recovered from the
+  earlier model line's training packs after question-diffing and
+  screening — 364 off-topic contamination rows rejected (an
+  unrelated domain's incident reports, laced through one pack), and
+  the leak gate caught 6 evaluation collisions before merge. What
+  was imported was chosen for *form*: pattern-first diagnosis,
+  commit-and-defend contrastive reads, and anti-overcall rows that
+  teach when not to diagnose.
+
+Two runs train on the rebuilt data as this is written: the LFM with
+the think fix (bar: the text line's **20.5**), and a second run of
+the 1B contender on the mined dataset (same bar; its v1 scored
+15.0). Their verdicts join this case study when judged.
 
 ## The looped experiment (weight surgery, closed)
 
@@ -259,3 +294,9 @@ curiosities, never candidates.
    bought by a regression is both, and the next run needs to know
    which interventions to repeat as much as which to fix.
 7. Every one of those sentences was bought by a written failure.
+8. The chat template is part of the training data whether you read
+   it or not — read it before building pairs, especially its
+   thinking defaults.
+9. Document what works with the same rigor as what fails: a
+   strength you never wrote down is a strength the next iteration
+   can silently spend.

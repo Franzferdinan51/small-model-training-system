@@ -55,6 +55,37 @@ model line, keeps the whole arc readable in one place — per-item
 detail lives in the entries, the ledger carries the deltas and the
 lessons.
 
+## The positive record: document what works
+
+The ledger has a companion, kept with the same rigor: a **what-works
+record** of verified strengths and proven routes. It exists because
+iteration can break what it isn't trying to fix — a fix batch that
+gains a leg can quietly tax another (in the case study, one fix run
+gained diagnosis and knowledge while general agriculture and hemp
+production regressed). You cannot protect a win you never wrote
+down.
+
+The record holds two kinds of entries:
+
+- **Model strengths worth protecting** — bench-verified, item-level:
+  the answers and legs a line reliably gets right (e.g. a knowledge
+  leg that held 85–90% across four versions; a worked-example method
+  that demonstrably transferred to fresh numbers). Fix batches are
+  authored against this list too: "protect-the-wins" rows rehearse
+  the strengths the new data might otherwise wash out.
+- **Process routes that proved out** — the trainer that ran clean,
+  the bench route that measures the shipped artifact, the gates
+  (tensor-diff, leak, contamination screens) that caught real
+  problems before they shipped. A proven route is the default until
+  evidence says otherwise; an unproven one needs a reason.
+
+The honesty rule binds both files: **when a recorded strength later
+regresses, the entry moves** — the regression is written into the
+failure ledger, and the what-works entry is annotated with where it
+went. A positive record that only accumulates praise becomes
+marketing; kept honestly, it is the other half of the project's
+memory.
+
 ## The taxonomy (from the case study, with real examples)
 
 ### 1. Arithmetic that doesn't generalize
