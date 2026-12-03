@@ -36,6 +36,25 @@ inherits — concrete, ordered, each item traceable to a failure above
 it. *A failure that doesn't change anything downstream was documented
 for nothing.*
 
+**Failures are only one of three things an entry documents** (the
+standard was expanded after a full day of runs made the gap obvious):
+
+- **Shortcomings** — not just fails: every partial, every weak
+  category, every regression against the previous version, every
+  near-miss and shaky pass, named with its numbers. A gain bought by
+  a loss elsewhere is recorded as *both*.
+- **Improvements** — every verified gain against the previous version
+  of the same line, with the delta, the item-level evidence, and which
+  intervention plausibly caused it (authored batch, replay, recipe,
+  route). Improvements are how you know what to repeat; an
+  undocumented improvement is lost exactly like an undocumented
+  failure.
+
+A consolidated improvements-and-shortcomings ledger, one section per
+model line, keeps the whole arc readable in one place — per-item
+detail lives in the entries, the ledger carries the deltas and the
+lessons.
+
 ## The taxonomy (from the case study, with real examples)
 
 ### 1. Arithmetic that doesn't generalize

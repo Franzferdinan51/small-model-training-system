@@ -11,7 +11,9 @@ The bench throughout: a fixed 28-item pack (general ag & skills 7,
 cannabis diagnosis 9, cannabis & hemp knowledge 10, hemp production 2),
 a 5-item tool-context probe, the first 30 items of a public agriculture
 QA set scored by verbatim substring match ("AgXQA"), and — for the
-vision model — 4 photo probes. Temperature 0. One judge read every raw
+vision model — photo probes (an original 4-photo set, later found
+contaminated and replaced by a verified-clean 5-photo set; the story
+is in the vision-line section). Temperature 0. One judge read every raw
 answer. Weighted score = pass + 0.5 × partial, of 28. The exact pack
 ships with this case study as [`bench-pack.json`](bench-pack.json) —
 run it with `tools/bench_run_template.py`.
@@ -138,14 +140,85 @@ shapes: the tune fixed the mite photo (pass) but **invented mold on a
 healthy grow photo and advised stopping the grow** — the false alarm
 that motivated healthy-reference training rows.
 
-Response: the vision model got **its own dataset** (17,496 text rows =
-v5 core + 2,000 general-ag replay rows against the forgetting + 50
-new authored rows: 12 computed VPD examples, worked math, differential
-diagnosis, trap reversals, seeding rates in 4 phrasings; plus 110
-vision rows including verified-healthy photos labelled healthy) and a
-re-run on the standard Unsloth route. That run, and a third contender
-(a 1B vision model from the other family) on the same set, are the
-loop's current iteration.
+First response: the vision model got **its own dataset** (17,496 text
+rows = v5 core + 2,000 general-ag replay rows against the forgetting +
+50 new authored rows: 12 computed VPD examples, worked math,
+differential diagnosis, trap reversals, seeding rates in 4 phrasings;
+plus 110 vision rows including verified-healthy photos labelled
+healthy) for a re-run on the standard Unsloth route.
+
+### The premise correction
+
+Before that re-run finished, the comparison that would have justified
+it landed — and killed the premise. An Unsloth run on the **regular**
+dataset scored **16.0** against the MLX tune's 14.5 on the *same data*.
+The problem had never been the data; it was the training route. The
+model-specific dataset line was closed the same day (its vision rows
+were already banned by the no-vision-rows rule below), and every
+subsequent run uses the one shared dataset, with fixes landing in the
+same place for every model. The detour still bought two things: the
+replay lever (duplicated general-ag rows as anti-forgetting weight)
+and a permanent suspicion of "the data is wrong" as a first diagnosis.
+
+### Unsloth run 1 — the balanced one (16.0)
+
+| Model | Pass | Partial | Fail | Weighted | Hard fails | AgXQA |
+|---|---|---|---|---|---|---|
+| LFM base | 9 | 13 | 6 | 15.5 | 1 | 30/30 |
+| LFM tune (MLX route) | 11 | 7 | 10 | 14.5 | 2 | 23/30 raw |
+| **LFM tune (Unsloth, regular data)** | **11** | **10** | **7** | **16.0** | 2 | 22/30 raw |
+
+Categories: general ag 57.1 · diagnosis 50.0 · knowledge 65.0 · hemp
+production **50.0** — no category under 50, the best hemp-production
+score of the field, and the correct VPD calculation its MLX-trained
+sibling missed (1.66 kPa vs true ≈ 1.7). Shortcomings, on the record:
+two hard-fail diagnosis traps (the interveinal-chlorosis differential;
+pest ID given without reading the signs), and seeding rates with the
+taught magnitudes but corrupted units ("25–35 kg per acre").
+
+### Fix run (v3) — authored rows against run 1's ledger (17.0)
+
+Run 1's recipe + 56 authored fix rows (text only). Result: 13/8/7,
+weighted **17.0**; diagnosis 50.0 → **66.7**, knowledge 65 → **75**,
+one hard fail retired (the chlorosis trap became a partial with the
+right call). The vision result deserves its own paragraph: mid-bench,
+hash-checking revealed **3 of the 4 original photo probes were inside
+a training set** — the old vision scores had been flattering everyone.
+A fresh 5-photo set (verified absent from every training file) became
+the standard, and on it the fix run scored **3.5/5 against run 1's
+1.5 and the base's 0.5** — text-side differential training moving
+photo interpretation, measured on photos no run had seen.
+
+Shortcomings: general ag regressed 57.1 → 42.9 and hemp production
+50 → 25 (a small fix batch taxes what it doesn't target — the same
+trade as MiniCPM v4, from the other side); the fertilizer item failed
+for the fourth consecutive model; the pest-signs trap did not move.
+
+### The third contender: a 1B vision model (15.0)
+
+A 1B vision-language model from the MiniCPM family, tuned on the same
+data by the same recipe: weighted **15.0** (11/8/9), knowledge its best
+leg at 75, hemp production 0, fresh photos 1.0/5 with a
+single-nutrient hammer (3 of 5 photos called nitrogen). Its real
+contribution to the system was accidental: its GGUF export stacked
+**three independent converter faults** (renamed tensors, a
+config-declared layer with no weights, a constant shift in the norm
+weights) that produced the tensor-diff rule now in
+`docs/05-pitfalls.md` — and a clean demonstration that a "broken
+model" can be a good tune wearing a broken export (the raw merged
+weights answered correctly throughout).
+
+### Current iteration
+
+An LFM run carrying everything the ledgers have produced: the shared
+dataset + the 56 proven fix rows + 166 new authored rows aimed at the
+fix run's own shortcomings (worked-check fertilizer math, signs-first
+pest IDs at volume, differential-first specks/patches, dose facts in
+multiple frames, strict two-sentence drills, taught seeding rates in
+every unit frame, Tetens-step VPD walkthroughs, mobility direction
+stated as a rule, and a trichome/harvest block repairing thin
+coverage) + the 2,000-row general-ag replay. The bar is explicit: the
+text line's **20.5**. Its verdict joins this case study when judged.
 
 ## The looped experiment (weight surgery, closed)
 
@@ -178,4 +251,11 @@ curiosities, never candidates.
    healed one model and hurt another.
 4. Recall corrections stick; method corrections need coverage of the
    input space; strong priors need a topic's worth of rows, not a row.
-5. Every one of those sentences was bought by a written failure.
+5. The training route is a variable, not a constant: the same data on
+   a different stack produced a different model, and blaming the data
+   for a route problem cost a day. Isolate the route before
+   redesigning the dataset.
+6. Document improvements and shortcomings, not just failures — a gain
+   bought by a regression is both, and the next run needs to know
+   which interventions to repeat as much as which to fix.
+7. Every one of those sentences was bought by a written failure.

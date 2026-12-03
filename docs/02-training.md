@@ -33,6 +33,15 @@ Vision ability "falls in line" — the frozen tower already knows how to
 see; the language side learns the domain. Our LFM tune trained 32.94M of
 1,918M parameters (1.72%) this way and its photo reads survived intact.
 
+We go one step further: **no vision rows in the training data at all.**
+Photo-answer failures turned out to be language/reasoning failures —
+the frozen tower delivered the same features before and after tuning;
+what changed was the language model's interpretation of them. Text-side
+differential training (mobility rules, signs-then-call diagnosis)
+measurably improved photo reads on a held-out photo set without a
+single image in the training file. Eyes come with the model; knowledge
+is what training adds.
+
 ## Data format: prompt/completion through the model's own template
 
 - Convert each row to a prompt/completion pair: render the user turns

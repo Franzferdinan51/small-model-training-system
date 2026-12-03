@@ -34,6 +34,15 @@ Small-workstation rule: one heavy job at a time, and check what's
 loaded before you launch — by real memory footprint, not by RSS (RSS
 undercounts compressed/swapped pages badly on some platforms).
 
+**Rebuilding a launcher from memory loses working code.** A run's
+launcher was rewritten wholesale instead of cloned, and the rewrite
+dropped the parent run's defensive introspection block — the new
+launcher died in seconds on an attribute the parent had handled, and
+the run lost its queue slot. Rule: a new run's launcher is a *patched
+copy* of the last working one, and the diff against the parent is
+read before launch. The patch script asserts every anchor it
+replaces, so a drifting parent fails loudly instead of silently.
+
 ## Serving and model files
 
 **Never swap files under a working model's name.** We converted a tuned
@@ -74,6 +83,30 @@ the index, then conclude.
 a name that substring-matches several library entries can open an
 interactive picker that waits forever in an SSH/non-interactive
 session. Disambiguate to the exact identifier, or load through the UI.
+
+**A new architecture's first GGUF conversion can stack several silent
+faults at once.** Converting a 1B vision model from a different family
+(its language backbone a different architecture than our usual line)
+produced three independent defects in one export: (1) the training
+framework's merged save *renamed* every tensor versus the base
+checkpoint's naming, so the converter died on the first unmapped key —
+fixed with a rename pass gated on the renamed key set matching the
+base's exactly; (2) the config *declared* a multi-token-prediction
+layer the checkpoint did not contain, and the converter honored the
+declaration in metadata (block count 25 for a 24-layer model) with no
+tensors behind it — the file loaded in one runtime and crashed
+another; fixed by converting with the converter's no-MTP flag after
+verifying the checkpoint truly had no such tensors; (3) the converter
+wrote the language model's RMSNorm weights shifted by a constant
+(+1.0) versus the official GGUF — metadata identical, output pure
+token salad. Only a **tensor-level data diff against the official
+GGUF** found it: exactly 61 norm tensors differed, everything else
+matched to LoRA-delta precision. Rules: for any new architecture, the
+first conversion gets a data diff against the official file (when one
+exists) *before* any bench runs; a metadata diff is not verification;
+and when a converted model generates garbage, run the official base
+GGUF through the same runtime as a control before blaming the tune —
+in this case the tune was good and only the export was broken.
 
 ## Architecture experiments
 
