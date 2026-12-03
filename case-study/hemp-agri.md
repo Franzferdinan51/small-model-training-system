@@ -333,6 +333,35 @@ The 1B contender's second run (bar: 20.5; v1 scored 15.0) is
 training on the mined dataset as this update is written; its
 verdict joins this case study when judged.
 
+### MiniCPM-V-4.7 v2 — the 1B line improves, the bar holds (17.5)
+
+The second run on the 1B vision-language contender trained on the
+next canonical render (16,841 rows, reasoning rows in the model's
+native think form, export through the three documented conversion
+fixes and the tensor-diff gate) and scored **17.5 against the first
+version's 15.0** — a real gain, and still 3.0 short of the 20.5 bar
+the 2B text model set. What the data bought: the fertilizer-math
+item that had failed in every prior version of this line is now
+exact, worked and self-checked (1,020 ÷ 0.34 = 3,000 kg); the
+nitrogen-deficiency and nutrient-burn lead calls landed; diagnosis
+rose 55.6% → 72.2% and knowledge 75% → 80%, the strongest knowledge
+leg measured at this scale; the held-out photo set doubled to
+2.0/5 and the previous version's call-everything-nitrogen failure
+disappeared entirely. What it did not buy: hemp production stayed
+at 0% — the seeding-rate item came back *more* wrong (150–200 kg/ha
+against a taught 25–35) and the photoperiod answer dissolved into
+an invented leaf-timing rule; a trap item still drew a single
+definitive diagnosis where the correct move is a differential; two
+verbatim recall items failed identically in both versions. A
+recurring shape worth naming: on photos, the right call now often
+arrives with the mechanism stated backwards (a nutrient called
+immobile in one clause and said to be pulled from old leaves in the
+next) — the label layer is learning faster than the mechanism layer
+underneath it, and the next dataset version treats mobility as a
+mechanism to drill, not a fact to state. Per the ship rule the repo
+moves to v2: it beat its parent, which is the only promotion
+criterion this system has ever used.
+
 ## The looped experiment (weight surgery, closed)
 
 Recipe, from a published base-model variant (the layer-looping
