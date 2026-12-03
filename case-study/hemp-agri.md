@@ -250,10 +250,88 @@ from it:
   commit-and-defend contrastive reads, and anti-overcall rows that
   teach when not to diagnose.
 
-Two runs train on the rebuilt data as this is written: the LFM with
-the think fix (bar: the text line's **20.5**), and a second run of
-the 1B contender on the mined dataset (same bar; its v1 scored
-15.0). Their verdicts join this case study when judged.
+### LFM v4 — the think fix, judged (14.0)
+
+The think-fix run landed and was judged the same night. The fix
+itself works: a think-on spot check on the real chat surface shows
+reasoning that closes and an answer in the response channel — the
+empty-response disease is cured structurally. The bench, however,
+scored **14.0 against the fix run's 17.0** — a regression, recorded
+as one. What the run bought: hemp production 25% → 50% (the seeding
+-rate item finally exact after being taught as a topic in every unit
+frame), AgXQA up a point, zero refusals for the third straight
+version. What it cost: knowledge 75% → 55%, diagnosis 66.7% → 50%,
+fresh-photo reads 3.5 → 1.0 of 5. Three variables had changed at
+once — the think render, 300 new think rows, a 166-row authored
+batch — so blame cannot be cleanly assigned; the think rows (only
+133 unique pairs among the 300 — template repetition acting as
+format weighting) are named suspects, and the next run on this line
+ablates them rather than assuming. The persistent items failed
+again, for the fourth and fifth straight benches: percent read as a
+whole number in the fertilizer division, the VPD formula producing
+garbage after a correct temperature conversion, a diagnosis whose
+prescription contradicted itself. Their fix is no longer "a batch":
+high-repetition drills, each row a unique surface, written into the
+dataset's next version. Per the ship rule the model repo stays on
+the 17.0 build — the author later directed the 14.0 build be
+published alongside it anyway, card stating the trade, because the
+pair documents the iteration better than either file alone.
+
+### Grounded narration, adopted from a neighbouring project
+
+The same base as the 1B contender carries a published project
+(RegeneratusLabs' AUGURY, credited in the dataset README) built on
+the opposite premise: the model never answers from memory — retrieval
+identifies, a curated database supplies facts, the model narrates
+them cited. Their published evidence is the honest kind: held-out
+recall statistically indistinguishable from trained recall (a 1B
+learns the register, not the facts), and refusal training that cost
+a third of multi-turn coherence, so their safety boundary lives in
+code instead of weights. What was adopted: a batch of grounded
+-narration rows in that format built from this project's own
+knowledge base — facts supplied in the prompt, narration citing
+them, and anti-fabrication rows that teach the model to say a value
+is not in the supplied facts rather than invent one. The suggested
+next bench metric, an invented-number rate, comes from the same
+source.
+
+### Main v11 — the full-dataset audit
+
+At the author's direction the entire canonical set (16,903 rows)
+was audited and repaired. The skeleton was clean — no malformed
+rows, no duplicates, no evaluation leaks, no question stating two
+conflicting facts, and the wrong-fact pattern scans sampled as
+false positives throughout. What the audit did find: a 34-row
+templated family answering manure-timing questions with a pure
+regulatory punt (the deflection disease in general-agriculture
+clothing — dropped, and replaced with substantive answers);
+67 answers carrying a raw reasoning block as their prefix
+(repaired by stripping to the actual answer); a handful of
+off-domain and first-party-operations rows (dropped). Added in the
+same pass: the drill batch the v4 verdict prescribed, and 125 new
+unique reasoning traces. 17,092 rows; the audit re-run on the
+result is all-zero on every fixed class.
+
+### The ruler was wrong: the AgXQA scorer
+
+The category chart showed the tuned vision models "progressively
+getting worse" on the extractive-QA leg (30 → 22). Reading every
+miss in the raw bench files showed every one was a correct answer
+trimmed by a word or two — the scorer demanded the gold string
+verbatim inside the output, base models parrot the passage span,
+and tuned models answer in their own words. The same 7–8 items
+failed for every tune: a cliff at first contact with the data's
+style, not progressive decay. The scorer now also credits
+either-direction containment and ≥50% content-word recall — room
+for variance, deliberately not a rubber stamp (the catastrophic
+looped build still fails under it) — and every model was re-scored
+from its saved raw outputs: the tuned vision models sit at
+28–29 of 30, level with their bases. The harness records both
+scores from now on.
+
+The 1B contender's second run (bar: 20.5; v1 scored 15.0) is
+training on the mined dataset as this update is written; its
+verdict joins this case study when judged.
 
 ## The looped experiment (weight surgery, closed)
 
@@ -300,3 +378,6 @@ curiosities, never candidates.
 9. Document what works with the same rigor as what fails: a
    strength you never wrote down is a strength the next iteration
    can silently spend.
+10. When a metric moves uniformly against every tune, suspect the
+   ruler before the models — and read the misses before believing
+   the movement.
