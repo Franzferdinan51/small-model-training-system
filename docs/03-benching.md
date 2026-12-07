@@ -33,6 +33,13 @@ the bench decides.
   it fine); that alone kept it from taking the crown.
 - Report **per-category weighted percentages**, not just the total. The
   total hides the trade (v4: diagnosis up, general ag down 50.0 → 35.7).
+- **Report a judge-adjusted score beside the raw one.** A lenient
+  scorer awards partial credit to answers whose core fact is
+  backwards — in the weather line's second pack, 6 of 10 sampled
+  partials carried wrong core facts, and the raw 93.0 read as
+  ~79–90 once judged. Sample the partials every run; if they are
+  carrying wrong facts, the adjusted range is the honest headline
+  and the raw number is the footnote.
 
 ## The tool-context probe
 
@@ -115,3 +122,15 @@ Case-study application: v5 — 15 pass / 11 partial / 2 fail, weighted
 20.5 vs incumbent v3's 17.0, hard fails 0, UI refusals 0, external 29/30
 with the one miss identified → **ship**. v4 — 16.5 vs 17.0 with a hard
 fail → **does not take the crown**, lessons harvested into v5's data.
+
+**Multi-leg gates.** Some domains fail in ways a fixed pack cannot
+see. The weather line's gate added a vision probe (invented warning
+polygons), a live leg (current-weather questions scored against gold
+captured minutes earlier; answering from memory fails even when the
+guess lands), and a function battery (tool chains, error honesty,
+scope discipline). The rule generalizes: enumerate the deployment
+failure modes first, then build one leg per mode — and do not delete
+a candidate's artifacts until every leg has been recorded or
+explicitly waived. The weather line deleted exports under a cleanup
+rule while legs were still owed on them; the owed tests became
+impossible, not just late.

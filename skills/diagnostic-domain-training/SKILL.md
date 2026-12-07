@@ -87,6 +87,22 @@ description: Build and gate a small model for a sourced diagnostic domain using 
   training row and a held-out case for the next version (see the
   failure-ledger skill).
 
+## Build a disjoint eval and read its curve, not its floor
+
+- Build the held out eval from sources the training data never touched, not only from rows withheld after generation, because an eval built by the same generators as the training rows measures recitation of the template rather than generalization.
+
+- Check that no eval item shares its generator, source document, or template family with a training row, and rebuild the eval when that check fails, because held out rows from the same generator still let the model score near perfect without learning.
+
+- Read the eval loss curve at the start, near the middle, and at the end of every run from the trainer file, and record the first, middle, and final values plus the step where the curve stops falling.
+
+- Treat an eval loss that falls below about 0.2 and then stays flat as a dead instrument, not as a good score, because a model predicting its eval answers at about 99.5 percent average confidence per token has memorized the eval shape and later steps add only memorization pressure.
+
+- Stop adding epochs or cut the run short when the eval curve has been flat for roughly a quarter of the planned steps, and take the earlier checkpoint instead of letting the run finish out of politeness.
+
+- Pick the checkpoint by the bench score and the judged read, never by the lowest eval loss, and use eval loss only to break a tie between checkpoints that bench alike.
+
+- Keep one epoch and a lower learning rate as the first fix when a run shows this flat floor shape, and recheck the new eval every 50 steps so the plateau point is visible in the next run.
+
 ## Alternatives for better results
 
 - Shrink the topic list to the topics with real source coverage and

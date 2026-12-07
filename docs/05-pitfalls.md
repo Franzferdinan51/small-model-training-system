@@ -148,3 +148,20 @@ run. Checkpoints on disk are the ground truth.
 actually a day-alignment quirk in an API; a "signing failure" that was
 a session permission boundary. When two sources contradict, chase the
 contradiction before trusting the negative result.
+
+**An eval built from your own generators measures memorization.**
+The weather line's wired eval fell 0.41 → 0.006 and sat there —
+perplexity ≈ 1.005 — because it shared templates with the training
+rows. The floor also removes the usual overfitting signal: the loss
+never rises, it just stops meaning anything. Build the eval from
+sources training never touched, read the curve (first / middle /
+final / plateau step) every run, and select checkpoints on bench
+score with eval loss as tie-breaker only.
+
+**Fix packs can cycle instead of converging.** Above a plateau, the
+same handful of concepts failed, got correction rows, passed, and
+failed again in new phrasings — eight attempts, five rotating items,
++3 points. Teach the procedure as a method family rather than the
+failed items' phrasings, and close a failure class only after two
+consecutive passes. The per-attempt failure matrix, not the score
+curve, is what shows whether you are converging.

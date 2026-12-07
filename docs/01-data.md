@@ -51,6 +51,19 @@ This same scrub is your pre-publish gate (`docs/06-publishing.md`).
 - After the build, run the leak check as a separate assertion over the
   output file and print the count. Target: **0**, verified, not assumed.
   The LFM dataset build reports `holdout_leaks: 0` the same way.
+- **Run the check on the final rendered file, against every protected
+  set** — every bench pack *and* the eval, not just the holdout. The
+  weather line's check ran on the canonical questions, before
+  rendering, against one pack, exact matches only — and a fix pack
+  later carried three verbatim bench items into training, each
+  rendered three times (case study: weather). The rendered file is
+  the artifact the model actually trains on; check that.
+- Define near-duplicate so it survives templated data: same question
+  shape **and the same numeric values**. Drills generated from one
+  template with different numbers are legitimate siblings — a naive
+  similarity threshold flags thousands of them and teaches the
+  operator to ignore the gate. Same shape with the same values is
+  the same item wearing a different sentence, and it goes out.
 
 ## 4. Design the mix, don't inherit it
 

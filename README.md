@@ -11,11 +11,10 @@ conviction:
 This is not a model release and contains no weights and no training data.
 It is the *system* we run: how we build datasets, train, bench on a fixed
 pack, read every failure, author correction rows, and retrain — plus a
-complete worked case study (a hemp-agriculture model family: five text
-versions, a four-tune vision-language line, a 1B contender, a
-weight-surgery experiment, and a chat-template failure that taught the
-loop its most valuable lesson) with real scoreboards, real errors, and
-real fixes.
+complete worked case studies (a hemp-agriculture model family, five text
+versions, one vision-language tune, and a weight-surgery experiment; and
+a weather model line with a five-leg deployment gate) with
+real scoreboards, real errors, and real fixes.
 
 ## The loop
 
@@ -61,24 +60,9 @@ real fixes.
 | `docs/05-pitfalls.md` | Operational problems we actually hit, generalized |
 | `docs/06-publishing.md` | Release discipline: scrub-before-publish, hash verification, honest model cards |
 | `case-study/hemp-agri.md` | The worked example: every version, every scoreboard, what changed and why |
-| `case-study/bench-pack.json` | The exact 28-item bench pack behind every score in the case study |
-| `case-study/what-works.md` | The positive record: verified strengths and the process routes that proved out |
+| `case-study/weather.md` | The second worked example: a live-data domain, a five-leg gate, tool loss, a dead eval, and a contamination catch |
 | `skills/` | Three agent skills: diagnostic-domain training, the failure ledger, the bench gate |
 | `tools/` | Runnable templates: dataset builder, training launcher, bench runner, charts, run chaining |
-
-## Where the case study stands
-
-- **Text line:** v5 is the champion at **20.5 / 28** judged (base: 13.0) —
-  the version that merged every pool and trained on authored corrections.
-- **Vision line:** the fix run (v3, **17.0**) is the incumbent; its
-  successor cured a thinking-mode failure at the training-data level and
-  regressed to 14.0 doing it — both are published, card stating the trade.
-- **The dataset** behind all of it is at v11 (17,092 rows) after a
-  full-row audit; the canonical-set-plus-derived-renders structure, the
-  grounded-narration batch adopted from a neighbouring project, and the
-  bench-scorer fix are all written up in the case study.
-- One run (the 1B contender's second) is still in flight; its verdict
-  joins the case study when judged.
 
 ## Quickstart
 
@@ -108,14 +92,6 @@ real fixes.
 - **Never swap files under a working model's name** before load-testing
   the replacement under a scratch name. (Learned the hard way; see
   `docs/05-pitfalls.md`.)
-- **Read the model's chat template before building training pairs** —
-  its defaults (especially around thinking blocks) are part of your
-  training data whether you read them or not.
-- **Document what works with the same rigor as what fails** — a strength
-  you never wrote down is one the next iteration can silently spend.
-- **When a metric moves uniformly against every tune, suspect the
-  ruler before the models** — and read the misses before believing
-  the movement.
 
 ## License
 
