@@ -123,6 +123,82 @@ non-negotiables baked into it:
   late-LR-decay recovery never beat the mid-run minimum. Never let
   a run finish "to see if it comes back" — it doesn't.
 
+## Fighting early overfitting — the levers, in the order to pull them
+
+The recurring shape on our small-model LoRA runs (weather line,
+2026-12-07, three consecutive runs): held-out eval bottoms at
+25–50% of the run (~0.96) and rises while train loss keeps falling.
+Researched against Unsloth's docs, HF PEFT/TRL, and the merging
+literature the same day; this is what survived contact with both.
+
+- **The minimum arrives while LR is still hot.** On a 625-step
+  cosine, the eval minimum at ~step 155 still sits at ≈8.5e-5 of a
+  1e-4 peak — the memorization phase runs at near-peak learning
+  rate. Either cap the run (~300 steps) with the cosine re-anchored
+  to the cap so LR decays into the sweet spot, or wire early
+  stopping — not both blindly, and never a long schedule "to see if
+  it comes back" (see Mid-run eval checks).
+- **Early stopping has a mechanical trap:** HF's
+  EarlyStoppingCallback can only fire at a save step, so
+  `eval_steps` must equal `save_steps` (we use 25/25, patience 3)
+  or the stop lands late. Verify after the first stopped run that
+  the saved adapter's step matches the eval-minimum step — whether
+  the harness also loads the best checkpoint at end is
+  vendor-specific and was not confirmable from Unsloth's docs.
+- **Rank/alpha is the aggressive corner, not a detail.** Unsloth's
+  LoRA guide: r 16 or 32, alpha = r or 2r, alpha/r ≥ 1; "too large
+  can cause overfitting." Our r32/alpha64 (scale 2.0) is the most
+  aggressive documented corner. Default new runs to **r16/alpha32**
+  and treat r32/alpha64 as a deliberate escalation, not a default.
+- **Alpha scaling is a free post-hoc experiment** (Unsloth,
+  documented): halving alpha is functionally a 50/50 blend of the
+  tuned model with the base. Bench the best checkpoint at 0.5× and
+  0.75× alpha and as a base blend before spending another run.
+- **rsLoRA is a trap at high alpha:** its scaling is alpha/√r, so
+  flipping it on at alpha 64 / r 32 raises the effective scale from
+  2 to ≈11.3 (~5.7×). If rsLoRA is ever used, alpha drops to ~6–11.
+  It is a high-rank stability tool, not a regularizer.
+- **The small knobs:** weight_decay 0.01 (Unsloth's recommended
+  floor); LoRA dropout 0.05 when overfitting is observed (their
+  docs are conflicted — "not that useful" for short runs, but the
+  overfitting checklist says raise it; it costs the optimized
+  kernel); warmup 5–10% of the *shortened* horizon; effective batch
+  16 is already their recommended value. Unsloth's own overfit
+  marker: train loss below ~0.2.
+- **Checkpoint souping is principled, cheap, and unproven here.**
+  Average the full merged weights of one run's best-eval
+  checkpoints (greedy: add a checkpoint only if held-out eval
+  improves). Averaging raw LoRA A/B factors is NOT the same as
+  averaging ΔW — merge to full weights first. Select the soup on
+  eval loss, never on a small bench: at 85 items one item ≈ 1.2
+  points, so bench-selected soups overfit the bench. No source
+  directly tests souping checkpoints that straddle an eval valley;
+  treat it as an experiment with an eval gate, not a known win.
+- **NEFTune is not adopted:** real gains in TRL text SFT
+  (noise alpha ~5), but it is a code-path option, not an Unsloth
+  Studio field, and its engagement on VLMs in Unsloth's stack is
+  unverified (a zoo PR shows it previously refused to take effect
+  on a VLM path). A null result there would prove nothing.
+- **Audit before assuming format defects:** a Qwen3.5 forum
+  diagnosis blames truncated completions at max_len and mixed
+  think-format. Cheap check: tokenize a sample of the actual render
+  and count rows over the cap. Our weather render: 1% over 1024 —
+  not our problem. Run the audit; don't cargo-cult the fix.
+- **Qwen3.5 specifics (Unsloth's model guide):** BF16 LoRA, not
+  QLoRA (abnormal quantization error on this family); keep ≥75%
+  reasoning-style examples to preserve reasoning; and verify the
+  trainer is not silently training tied embeddings/lm_head
+  (modules_to_save) — a community Qwen3.5 run called that setting
+  "the load-bearing fix." If embeddings train, pin
+  embedding_learning_rate far below the main LR.
+
+Sources: unsloth.ai/docs LoRA hyperparameters guide + Qwen3.5
+fine-tune guide + vision fine-tuning guide; HF Transformers
+callbacks docs (early stopping mechanics); HF TRL SFT trainer
+(NEFTune); PEFT adapter-combination docs; Wortsman et al., Model
+Soups. Full research report: weather project,
+results/research-overfitting-2026-12-07.md.
+
 ## Long rows will crash a VLM trainer mid-run — filter up front
 
 One MLX vision run died at iteration 1,270 of 7,622 with
