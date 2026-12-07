@@ -98,6 +98,31 @@ non-negotiables baked into it:
   adapters and the final export. (Our post-project cleanup freed ~38 GB
   this way while keeping every shippable artifact.)
 
+## Mid-run eval checks — watch the curve while it can still change the ending
+
+- Wire a disjoint eval (see `03-benching.md`) and read its series
+  **during** the run, not after: every monitoring pass (~10 minutes)
+  reads the newest checkpoint's trainer state and tracks
+  first / minimum / current eval loss.
+- Flag the U-turn mechanically: eval up **≥0.08 above its minimum
+  across 2 consecutive eval points** means the run has stopped
+  generalizing. Surface it to the owner immediately — minimum step
+  and value, current value, steps remaining — with the stop/keep
+  choice. Don't wait for the run to finish to mention it.
+- An early stop loses nothing when checkpoints save every ~50 steps
+  and are never deleted: the gate benches the checkpoints bracketing
+  the eval minimum, not the final one. A stopped run's mid
+  checkpoints are the product; the tail was only memorization
+  pressure.
+- Case evidence (weather line, 2026-12-07): one run's eval bottomed
+  at step 150 of 630 (0.959) and climbed to 1.165 by step 450 while
+  train loss sat flat and low — the owner caught it by eye at step
+  ~468 and stopped it at 513. The check exists so the system catches
+  the turn at ~step 250 instead of the owner catching it at 468.
+- The cosine tail is not a rescue: in every run on record, the
+  late-LR-decay recovery never beat the mid-run minimum. Never let
+  a run finish "to see if it comes back" — it doesn't.
+
 ## Long rows will crash a VLM trainer mid-run — filter up front
 
 One MLX vision run died at iteration 1,270 of 7,622 with
