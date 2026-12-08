@@ -65,6 +65,64 @@ This same scrub is your pre-publish gate (`docs/06-publishing.md`).
   operator to ignore the gate. Same shape with the same values is
   the same item wearing a different sentence, and it goes out.
 
+### The contamination gate loader rule (weather line, 2026-12-07)
+
+The gate above failed in practice not on its matching rule but on
+its *loader* — and the failure was silent. The old loader read 85
+bench-v1 prompts but only 84 of the 124 bench-v2 prompts, **zero**
+eval prompts, and zero paraphrase-bench prompts; other builders
+assumed the user turn was always at message index 1, so a protected
+prompt sitting in a later turn was never screened at all. The
+corrected rule, now shared by every builder through one gate module:
+
+- **Load protected prompts from the messages — every user turn,**
+  screened independently. Never assume a fixed message position.
+- **The protected set is complete or the gate does not run:** bench
+  v1 (85 items), bench v2 (124 items — the models-dir file, not a
+  smaller local copy), the paraphrase bench (bench-para, 42), and
+  **every eval version** (eval v3, v4, and v4.1 in the weather line).
+  The gate reports the input count per protected source; a count
+  that comes back short — or zero — is a failed gate, not a clean one.
+- **Near-duplicate = token Jaccard ≥ 0.85 AND an identical signed
+  numeric multiset**, on top of whitespace/case-normalized exact
+  matches. The sign matters: −32 and 32 are different items.
+- **Fail loud.** The gate reports matching reference IDs, and a
+  regression probe (a protected prompt deliberately placed in the
+  *second* user turn) must be flagged before the gate is trusted.
+- Verified outcome of the corrected gate: 495 protected user turns
+  screened; the rebuilt weather v4 canonical and render dropped
+  **zero** rows against the corrected set, and two rows the stale
+  local-bench gate had dropped were restored as clean against the
+  specified protected sources. Both Studio training files were
+  re-screened read-only against the same 495 turns: **CLEAN**, no
+  leaked protected item IDs.
+
+## 3b. Single-source fact tables — one table, every consumer
+
+When the same fact lives in the training builder, the eval builder,
+and the bench, the copies *will* drift — and the model gets taught
+one value and graded on another. The weather line's joint review
+found exactly that in three places. The rule: each fact table lives
+in **one shared module** that train, eval, and bench all call, with
+the same wording everywhere.
+
+- **Frostbite time (NWS wind-chill chart ladder),** applied to
+  whole-degree wind chill in °F: **≤ −48 → ~5 minutes;
+  −47…−32 → ~10 minutes; −31…−18 → ~30 minutes; warmer than −18
+  falls outside the 30-minute-or-less bands.** (A former 2-minute
+  band existed in one copy only; it is gone.) Boundaries are
+  approximate — the chart uses air temperature and wind jointly.
+- **Snow ratio:** one unified illustrative table, called by both
+  train and eval — ≤14 °F → 20:1; >14–20 °F → 15:1; >20–25 °F →
+  13:1; >25–30 °F → 10:1; >30 °F → 8:1 — with the shared caveat
+  that surface temperature alone does not determine snowfall
+  density. Bench snow problems supply their ratios directly.
+- **Heat-index categories use the UNROUNDED value** against cutoffs
+  at **90 / 103 / 125 °F**. A result slightly below 103 °F can
+  display as 103 °F and still be Extreme Caution, not Danger;
+  grading the rounded display against the cutoff mis-teaches the
+  boundary in both directions.
+
 ## 4. Design the mix, don't inherit it
 
 Lessons paid for in the case study:

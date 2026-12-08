@@ -41,6 +41,30 @@ the bench decides.
   carrying wrong facts, the adjusted range is the honest headline
   and the raw number is the footnote.
 
+## Harness repair rules — a broken runner manufactures scores
+
+The weather line's bench harness was itself repaired on 2026-12-07,
+after it emerged that the runner could produce a plausible-looking
+score from a run that never actually measured the model. The
+repaired harness (`sweep_fixed.py` in the weather project) runs by
+these rules, which generalize to any bench runner:
+
+- **Thinking off.** The runner requests thinking/reasoning off, so
+  every candidate is measured on the same answer channel the gate
+  was designed for.
+- **Failed requests abort the benchmark.** A request that fails
+  propagates and stops the sweep — there are no silent partial
+  scores. A total computed over the items that happened to answer
+  is not a score; it is a survivorship artifact.
+- **Signed-number scoring.** Numeric comparison uses complete
+  signed numbers: −32 does not match 32, and a sign flip is a wrong
+  answer, not a near miss.
+- **Pre-repair scores are not comparable.** Any score produced
+  before a harness repair is a different instrument's number.
+  Re-bench the incumbent with the repaired harness before comparing
+  a candidate against it; older generated sweeps predate the repair
+  and cannot be mixed into the same table.
+
 ## The tool-context probe
 
 Models are used inside chat surfaces that inject tool guidelines into

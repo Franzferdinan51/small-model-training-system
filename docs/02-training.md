@@ -199,6 +199,39 @@ callbacks docs (early stopping mechanics); HF TRL SFT trainer
 Soups. Full research report: weather project,
 results/research-overfitting-2026-12-07.md.
 
+## Completion masking — verify the masker, don't trust the flag
+
+The recipe's loss is completion-only, but that is a *claim about the
+trainer*, not a fact. Unsloth issue #3041 documents completions-only
+masking silently broken in some builds — the run trains on prompt
+tokens too and overfits before epoch 1, with nothing in the log to
+say so.
+
+Rule: **before trusting `train_on_completions` on any config, verify
+the masker on sampled cases for that config** — render rows through
+the actual installed backend, inspect the labels on sampled cases,
+and confirm prompt tokens are masked and completion tokens are not.
+Per config, not once per project: a backend update re-opens the
+question. Weather line, 2026-12-07: installed-MLX completion masking
+passed **183 sampled cases for each config** before the v19/v20 runs
+were allowed to rely on it.
+
+## The review partner — Codex collaboration (standing order)
+
+Since 2026-12-07, dataset, builder, and procedure reviews and fix
+passes on **all training loops** are routed through Codex (the
+operator's ChatGPT Plus CLI) as a standing review/fix partner —
+cheapest adequate model, low-to-medium effort — until the Plus month
+lapses (~2027-01-07). The division of labour is the point:
+
+- Codex reviews and patches; **the operator-agent verifies its
+  output on the real files before anything is used** — hashes,
+  counts, and gate re-runs, not a read of the diff summary.
+- The joint review this arrangement produced in its first evening is
+  the source of the contamination-gate loader rule and the
+  single-source fact tables in `docs/01-data.md`, the bench-harness
+  repair rules in `docs/03-benching.md`, and the masking check above.
+
 ## Long rows will crash a VLM trainer mid-run — filter up front
 
 One MLX vision run died at iteration 1,270 of 7,622 with
